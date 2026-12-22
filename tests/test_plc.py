@@ -106,3 +106,29 @@ def test_A30_rinnakkaishaara_ja_set_reset(sim, logic):
     logic("A30", "Rinnakkaishaara (I0.0 TAI I0.1) asettaa M0.0:n, joka pysyy asetettuna", sim.call("active", "H1"), True)
     sim.call("click", "S3"); sim.call("run", 0.05)
     logic("A30", "Nollaus (R M0.0)", sim.call("active", "H1"), False)
+
+
+def test_A31_muisti_ei_ole_pysyvaa(sim, logic):
+    """Merkkerit, ajastimet ja laskurit nollautuvat, kun syöttö palaa tai PLC vaihdetaan STOP → RUN (ei remanenssia)."""
+    # laskuri: syöttökatko nollaa laskennan
+    sim.call("loadExample", "ex10"); sim.call("run", 0.05)
+    sim.call("click", "S1"); sim.call("run", 3.3)
+    cv = sim.call("plc", "PLC1")["C"]["1"]["cv"]
+    sim.call("click", "S1"); sim.call("run", 0.2)
+    i = [w["i"] for w in sim.call("wires") if w["b"] == "PLC1:Lp"][0]
+    sim.call("breakWire", i, True); sim.call("run", 1.0); sim.call("breakWire", i, False); sim.call("run", 0.2)
+    c1 = sim.call("plc", "PLC1")["C"].get("1", {"cv": 0})["cv"]
+    logic("A31", "Laskuri laski ennen katkoa ja on nolla syötön palattua", [cv > 0, c1], [True, 0])
+    # askelketju: katko tai STOP kesken jakson ei jatka jaksoa itsestään
+    for how in ("syöttökatko", "STOP → RUN"):
+        sim.call("loadExample", "ex11"); sim.call("run", 0.05)
+        sim.call("press", "S1", 0.1); sim.call("run", 0.6)
+        if how == "syöttökatko":
+            i = [w["i"] for w in sim.call("wires") if w["b"] == "PLC1:Lp"][0]
+            sim.call("breakWire", i, True); sim.call("run", 3.0); sim.call("breakWire", i, False)
+        else:
+            sim.call("click", "PLC1"); sim.call("run", 3.0); sim.call("click", "PLC1")
+        sim.call("run", 0.1)
+        logic("A31", f"{how}: askelmerkkerit nollautuvat", any(sim.call("plc", "PLC1")["M"]), False)
+        rec = sim.call("record", ["B4"], 4)
+        logic("A31", f"{how}: jakso ei jatku ilman käynnistystä (B ei aja ulos)", len(edges(rec, "B4")), 0)

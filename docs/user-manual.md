@@ -167,7 +167,7 @@ The PLC executes the program cycle by cycle (default 10 ms):
 2. The rungs are executed in order from top to bottom.
 3. At the end of the cycle the outputs are written.
 
-A change of an input is therefore seen in the program with a delay of at most one cycle. In the STOP state the outputs are off and the program is not executed.
+A change of an input is therefore seen in the program with a delay of at most one cycle. In the STOP state the outputs are off and the program is not executed. The PLC memory is not retentive: when the supply returns after an interruption or the PLC is switched from STOP to RUN, the memory bits, timers and counters are reset and the program starts from its initial state. An interrupted step sequence therefore does not continue by itself. In a real PLC a memory area can be configured as retentive, so that the state survives an interruption; unexpected start-up must then be prevented in the program.
 
 ### Editor
 
