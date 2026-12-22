@@ -2,6 +2,7 @@
 
 ## Julkaisematon
 
+- Muutos toimintaan: PLC:n muisti ei ole enää pysyvää. Aiemmin merkkerit, ajastimet ja laskurit säilyivät syöttökatkon ja STOP-tilan yli, joten esimerkiksi esimerkin 11 askelketju jatkui itsestään syötön palatessa. Nyt ne nollautuvat, kun syöttö palaa tai PLC vaihdetaan STOP → RUN, ja ohjelma alkaa alkutilasta. Käyttöohjeeseen lisätty kuvaus ja huomautus pysyvästä (remanentista) muistista. Uusi testi A31.
 - Kopioi kuva: kuvan otsikko ja PNG-tiedoston nimi valitulla kielellä (aiemmin piirikaavion ja oskilloskoopin otsikko jäi suomeksi englannin- ja saksankielisessä kuvassa). Uusi testi KV10 tarkistaa, että jokaisen kaavion kuvassa on vain valitun kielen tekstejä.
 - Saksankielinen käyttöliittymä (FI | EN | DE -valitsin, `?lang=de`, selaimen kieli de). Termit tarkistettu saksalaisista standardeista ja alan termistöstä. Kielitestit tarkistavat, ettei saksankielisessä näkymässä ole kääntämättömiä rivejä.
 - Käyttöohje englanniksi (`docs/user-manual.md`) ja saksaksi (`docs/bedienungsanleitung.md`) omilla kuvakaappauksilla (`docs/kuvat/en/`, `docs/kuvat/de/`). `tools/rakenna_ohje.py` rakentaa kaikki kolme HTML-sivua, ja simulaattorin Käyttöohje-linkki avaa valitun kielen ohjeen.

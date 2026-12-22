@@ -785,9 +785,13 @@ function plcSet(s,a,v){const p=parseAddr(a);if(!p)return;if(p.k==='Q')s.Q[p.i]=v
 function plcStep(c){const s=c.st;
   const U=vAcross(c,'Lp','M');s.U=U;s.pw=U>=0.7*24;
   for(let k=0;k<8;k++)s.I[k]=s.pw&&vAcross(c,'i'+k,'M')>=15;
-  if(!s.pw){s.Q.fill(false);s.acc=0;s.view=null;return;}
+  if(!s.pw){s.Q.fill(false);s.acc=0;s.view=null;s.cold=true;return;}
   s.acc+=DT;
-  if(s.acc>=c.p.kierto/1000-1e-9){s.acc=0;if(s.run)plcScan(c);else{s.Q.fill(false);s.view=null;}}}
+  if(s.acc>=c.p.kierto/1000-1e-9){s.acc=0;
+    if(s.run){if(s.cold){plcRestart(s);s.cold=false;}plcScan(c);}else{s.Q.fill(false);s.view=null;s.cold=true;}}}
+/* Uudelleenkäynnistys (syötön palautus tai STOP → RUN): muisti ei ole pysyvää (ei remanenssia), joten merkkerit,
+   ajastimet, laskurit ja reunamuistit nollataan ennen ensimmäistä kiertoa. Ohjelma alkaa alkutilasta. */
+function plcRestart(s){s.M.fill(false);s.T={};s.C={};s.E={};}
 function plcScan(c){const s=c.st,P=c.p.prog;if(!P)return;const cyc=c.p.kierto/1000;s.scans++;
   const view=[];
   P.rungs.forEach((R,ri)=>{const n=R.rows;const pw=Array(n).fill(true),cellOut=Array.from({length:n},()=>Array(LD_COLS).fill(false));

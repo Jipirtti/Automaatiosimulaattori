@@ -62,6 +62,7 @@ Ohjelmakierto on 10 ms. Tulon muutos näkyy ohjelmassa 0–10 ms viiveellä, ja 
 | A28 | Nouseva reuna | Esim. 11, S1 pohjassa | Vain yksi jakso | täsmälleen | Ei validoitu |
 | A29 | PLC ilman syöttöä | Esim. 9, L+ katki | Lähdöt pois, varoitus | täsmälleen | Ei validoitu |
 | A30 | Rinnakkaishaara, asetus ja nollaus | Testipiiri: (I0.0 TAI I0.1) → S M0.0, I0.2 → R M0.0, M0.0 → Q0.0 | M0.0 pysyy asetettuna, nollaus toimii | täsmälleen | Ei validoitu |
+| A31 | PLC:n muisti ei ole pysyvää | Esim. 10: syöttökatko laskennan jälkeen. Esim. 11: syöttökatko tai STOP → RUN kesken jakson | Laskuri 0; askelmerkkerit 0; jakso ei jatku ilman S1:tä | täsmälleen | Ei validoitu |
 
 ## B. Laadulliset toiminnot (opettajan validointi)
 

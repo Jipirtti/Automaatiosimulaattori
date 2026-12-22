@@ -167,7 +167,7 @@ PLC suorittaa ohjelmaa kierroksittain (oletus 10 ms):
 2. Askeleet suoritetaan järjestyksessä ylhäältä alas.
 3. Kierroksen lopussa lähdöt kirjoitetaan.
 
-Siksi tulon muutos näkyy ohjelmassa enintään yhden kierron viiveellä. STOP-tilassa lähdöt ovat pois ja ohjelma ei suoriudu.
+Siksi tulon muutos näkyy ohjelmassa enintään yhden kierron viiveellä. STOP-tilassa lähdöt ovat pois ja ohjelma ei suoriudu. PLC:n muisti ei ole pysyvää (ei remanenssia): kun syöttö palaa katkon jälkeen tai PLC vaihdetaan STOP-tilasta RUN-tilaan, merkkerit, ajastimet ja laskurit nollautuvat ja ohjelma alkaa alkutilasta. Kesken jäänyt askelketju ei siis jatku itsestään. Todellisessa PLC:ssä muistialueen voi määrittää pysyväksi (remanentiksi), jolloin tila säilyy katkon yli; silloin odottamaton käynnistyminen on estettävä ohjelmassa.
 
 ### Editori
 

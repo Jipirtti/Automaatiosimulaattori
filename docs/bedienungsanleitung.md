@@ -167,7 +167,7 @@ Die SPS arbeitet das Programm zyklisch ab (Standard 10 ms):
 2. Die Netzwerke werden der Reihe nach von oben nach unten bearbeitet.
 3. Am Ende des Zyklus werden die Ausgänge geschrieben.
 
-Eine Änderung an einem Eingang wird im Programm daher mit höchstens einem Zyklus Verzögerung sichtbar. Im Zustand STOP sind die Ausgänge aus und das Programm wird nicht bearbeitet.
+Eine Änderung an einem Eingang wird im Programm daher mit höchstens einem Zyklus Verzögerung sichtbar. Im Zustand STOP sind die Ausgänge aus und das Programm wird nicht bearbeitet. Der Speicher der SPS ist nicht remanent: Wenn die Versorgung nach einer Unterbrechung zurückkehrt oder die SPS von STOP auf RUN geschaltet wird, werden Merker, Zeiten und Zähler zurückgesetzt, und das Programm beginnt im Grundzustand. Eine unterbrochene Schrittkette läuft daher nicht von selbst weiter. In einer realen SPS kann ein Speicherbereich remanent eingestellt werden, sodass der Zustand eine Unterbrechung übersteht; ein unerwarteter Anlauf muss dann im Programm verhindert werden.
 
 ### Editor
 
